@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAdE 인테리어 상담 체크리스트 v5</title>
+<style>
+  :root{
+    --ink:#161616; --sub:#6b6b6b; --line:#cfcfcf; --soft:#f4f4f2; --accent:#161616; --paper:#fff;
+  }
+  *{box-sizing:border-box}
+  html{background:#e8e8e6}
+  body{margin:0;font-family:"Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);font-size:10.5px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:0}
+  .page{width:210mm;height:297mm;margin:10mm auto;background:var(--paper);padding:13mm 14mm 12mm;position:relative;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+  @media print{html{background:#fff}.page{margin:0;box-shadow:none;page-break-after:always}}
+  header.top{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1.4px solid var(--ink);padding-bottom:7px;margin-bottom:10px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{font-family:"Futura","Century Gothic","Trebuchet MS",sans-serif;font-weight:500;letter-spacing:.06em;font-size:24px;line-height:1}
+  .logo small{display:block;font-size:6.5px;letter-spacing:.32em;margin-top:3px;font-weight:400}
+  .tag{border-left:1px solid var(--ink);padding-left:12px;font-size:7.5px;letter-spacing:.14em;line-height:1.5;color:var(--ink)}
+  .doc-title{font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .doc-title span{display:block;font-size:7.5px;font-weight:400;color:var(--sub);letter-spacing:.12em;text-align:right}
+  .body{flex:1;display:flex;flex-direction:column;gap:9px;min-height:0}
+  footer.bot{display:flex;justify-content:space-between;font-size:7.5px;color:var(--sub);border-top:.6px solid var(--line);padding-top:5px;margin-top:8px;letter-spacing:.06em}
+
+  .card{border:.8px solid var(--ink);border-radius:3px;overflow:hidden;flex:1 1 auto;display:flex;flex-direction:column}
+  .card>.rows,.card>.blank,.card>.cols2{flex:1}
+  .rows>.row{flex:1}
+  .blank{display:flex;flex-direction:column;justify-content:space-around}
+  .cols2{grid-auto-rows:1fr}
+  .card>.photo{flex:1;grid-auto-rows:1fr}
+  .photo div{height:auto;min-height:46px}
+  .card>.sign{flex:0 0 auto}
+  .card.grow{flex:1}
+  .card>h3{margin:0;padding:5px 9px;background:var(--ink);color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center}
+  .card>h3 em{font-style:normal;font-weight:400;font-size:7.5px;opacity:.75;letter-spacing:.04em}
+  .rows{display:flex;flex-direction:column}
+  .row{display:grid;grid-template-columns:92px 1fr 150px;align-items:center;border-top:.5px solid var(--line);min-height:21px}
+  .row:first-child{border-top:0}
+  .row.wide{grid-template-columns:92px 1fr}
+  .lab{padding:3px 9px;font-weight:600;font-size:10px;line-height:1.25}
+  .lab small{display:block;font-weight:400;color:var(--sub);font-size:7.5px}
+  .opts{display:flex;flex-wrap:wrap;gap:2px 9px;padding:3px 4px;align-items:center}
+  label.o{display:inline-flex;align-items:center;gap:3.5px;font-size:9.2px;white-space:nowrap;cursor:pointer}
+  label.o input{appearance:none;-webkit-appearance:none;width:9px;height:9px;border:.9px solid var(--ink);border-radius:1.5px;margin:0;display:inline-block;position:relative;background:#fff;flex:0 0 auto}
+  label.o input:checked::after{content:"";position:absolute;inset:1.4px;background:var(--ink);border-radius:.5px}
+  label.o.s input,label.o.s input:checked::after{border-radius:50%}
+  .memo{height:100%;min-height:21px;border-left:.5px solid var(--line);padding:2px 5px}
+  .memo input{width:100%;border:0;border-bottom:.5px dotted #aaa;background:transparent;font:inherit;font-size:9px;padding:2px 0;outline:0;margin-top:2px}
+  .memo .ph{color:#9a9a9a;font-size:7px}
+  .blank{padding:3px 9px 6px}
+  .blank input{display:block;width:100%;border:0;border-bottom:.5px solid var(--line);height:20px;font:inherit;font-size:10px;background:transparent;outline:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .cols2{display:grid;grid-template-columns:1fr 1fr}
+  .cols2>.f{display:flex;align-items:center;border-top:.5px solid var(--line);min-height:22px}
+  .cols2>.f:nth-child(-n+2){border-top:0}
+  .cols2>.f:nth-child(odd){border-right:.5px solid var(--line)}
+  .f .lab{width:98px;flex:0 0 auto}
+  .f input[type=text]{flex:1;min-width:0;border:0;border-bottom:.5px dotted #aaa;background:transparent;font:inherit;font-size:10px;margin-right:8px;padding:2px 0;outline:0}
+  .full{display:flex;align-items:center;border-top:.5px solid var(--line);min-height:22px}
+  .full input[type=text]{flex:1;border:0;border-bottom:.5px dotted #aaa;background:transparent;font:inherit;font-size:10px;margin-right:9px;padding:2px 0;outline:0}
+  .note{font-size:8px;color:var(--sub);padding:4px 9px;border-top:.5px solid var(--line);background:var(--soft)}
+  .legend{display:flex;gap:12px;font-size:8px;color:var(--sub);margin:-3px 0 0;justify-content:flex-end}
+  .cover-title{margin:2px 0 0;font-size:11px;color:var(--sub)}
+  .photo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:7px 9px 9px}
+  .photo div{height:46px;border:.6px dashed #999;border-radius:2px;font-size:7.5px;color:#999;padding:3px 5px}
+  .sign{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:8px 9px 10px}
+  .sign div{border-top:.7px solid var(--ink);padding-top:3px;font-size:8.5px;color:var(--sub)}
+  .sign{padding-top:22px}
+  .stars{display:inline-flex;gap:2px;font-size:9px;letter-spacing:1px}
+  .tri{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);flex:1}
+  .tri>div{min-width:0}
+  .tri .t3 input{min-width:0}
+  .tri input::placeholder{color:#aaa;font-size:8px}
+  .plog{display:grid;grid-template-columns:1fr 1fr;flex:1;grid-auto-rows:1fr}
+  .plog>div{display:flex;align-items:center;gap:4px;padding:0 9px;border-top:.5px solid var(--line);font-size:8.5px;color:var(--sub);min-height:22px}
+  .plog>div:nth-child(-n+2){border-top:0}
+  .plog>div:nth-child(odd){border-right:.5px solid var(--line)}
+  .plog input{border:0;border-bottom:.5px dotted #aaa;background:transparent;font:inherit;font-size:9.5px;color:var(--ink);outline:0;flex:1;min-width:0}
+  .plog input.no{flex:0 0 34px}
+  .tri>div{padding:5px 9px 6px;border-left:.5px solid var(--line);display:flex;flex-direction:column}
+  .tri>div:first-child{border-left:0}
+  .tri h4{margin:0 0 2px;font-size:9.5px}
+  .tri h4 small{font-weight:400;color:var(--sub);font-size:7.5px;margin-left:3px}
+  .tri .tl{flex:1;display:flex;align-items:center;gap:5px;min-height:19px;border-bottom:.5px solid var(--line)}
+  .tri .chips{display:inline-flex;gap:5px;flex:0 0 auto}
+  .tri .chips label.o{font-size:8px;gap:2px}
+  .tri input[type=text]{flex:1;min-width:0;border:0;font:inherit;font-size:9.5px;background:transparent;outline:0;height:100%}
+  .signnote{font-size:8px;color:var(--sub);padding:5px 9px 0}
+  .card.internal>h3{background:#fff;color:var(--ink);border-bottom:.8px dashed var(--ink)}
+  .card.internal{border-style:dashed}
+  .hide-internal .internal{display:none}
+  .toolbar{position:sticky;top:0;z-index:10;background:#161616;color:#fff;font-size:11px;display:flex;gap:14px;align-items:center;justify-content:center;padding:7px 12px;flex-wrap:wrap}
+  .toolbar button{font:inherit;background:#fff;color:#161616;border:0;border-radius:3px;padding:3px 10px;cursor:pointer}
+  .toolbar label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+  #saved{opacity:.7}
+  @media print{.toolbar{display:none}}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span>입력 내용은 이 기기 브라우저에 자동 저장됩니다 <span id="saved"></span></span>
+  <label><input type="checkbox" id="hideInternal"> 내부 메모 숨기기 (고객 전달용 인쇄)</label>
+  <button onclick="window.print()">인쇄 / PDF 저장</button>
+  <button onclick="resetAll()">전체 초기화</button>
+</div>
+<div id="root"></div>
+
+<script>
+/* ───────────── 데이터 ───────────── */
+const YN = ['필요','불필요','미정'];
+const PAGES = [
+ /* 1. 기본정보 + 사전확인 */
+ {title:'01  고객 정보 · 현장 사전확인', blocks:[
+  {t:'info', h:'고객 정보', fields:[
+    ['성함',''],['연락처',''],['거주인원',''],['연령 · 반려/아이',''],
+    ['현장주소',''],['평형 · 타입',''],['준공연도',''],['주거형태',['자가 거주','전세 · 월세','매매 예정']],
+    ['입주 희망일',''],['공사 시작일',''],['입주 전 완료일',''],['실측 가능 날짜',''],['희망 예산',''],['예산 상한',''],
+  ]},
+  {t:'rows', h:'예산 포함 범위', sub:'견적 기준 확인', rows:[
+    ['부가세(VAT)',['포함','별도'],'', false],
+    ['가전',['포함','별도','고객 구매'],'', false],
+    ['창호',['포함','별도','교체 안 함'],'', false],
+    ['시스템에어컨',['포함','별도','해당 없음'],'', false],
+  ], noMemo:true},
+  {t:'blank', h:'라이프스타일 · 가족 구성', lines:1},
+  {t:'blank', h:'현재 거주지에서 불편한 점', lines:2},
+  {t:'blank', h:'이사 갈 집에서 꼭 하고 싶은 것', lines:2},
+  {t:'rows', h:'취향 · 우선순위', sub:'● 하나만 선택   ■ 여러 개 선택', rows:[
+    ['마감재 컨셉',['뮤드그레이','화이트우드','화이트','노라인','네추럴','미정'],'', false],
+    ['선호 무드',['모던','미니멀','클래식','호텔식','북유럽','우드톤','카페 감성'],'', true],
+    ['공사 범위',['올수리','부분 공사','필름 위주','욕실만','주방만'],'', false],
+    ['거주 중 공사',['공실 상태','거주 중(분리공사)'],'', false],
+    ['예산 우선순위',['욕실','주방','바닥','도배','조명','가구'],'', true],
+    ['상담한 공간',['욕실(2p)','공통·전기(3p)','현관·거실·안방(4p)','작은방(5p)','발코니·필름(6p)','주방·마감(7p)'],'', true],
+  ], noMemo:true},
+  {t:'rows', h:'현장 사전확인', sub:'공사 가능 여부를 먼저 체크', rows:[
+    ['관리사무소 신고',['완료','진행 필요'],'공사 가능 시간'],
+    ['엘리베이터 사용',['가능','불가(사다리차)'],'보양 · 예약'],
+    ['공사 차량 주차',['가능','제한'],''],
+    ['분전반 · 누수 흔적',['이상 없음','확인 필요'],'위치/부위'],
+    ['결로 · 곰팡이',['없음','있음'],'부위'],
+    ['샤시(창호) 상태',['양호','교체 검토'],'단열/소음'],
+  ]},
+ ]},
+
+ /* 2. 현관 + 욕실 */
+ {title:'02  욕실', blocks:[
+  {t:'rows', h:'거실 욕실', rows:bath(), sub:'전체 철거 / 부분 시공'},
+  {t:'rows', h:'안방 욕실', rows:bath(), sub:'전체 철거 / 부분 시공'},
+ ]},
+
+ /* 3. 전기 · 조명 */
+ {title:'03  공통 · 전기 · 조명 · 설비', blocks:[
+  {t:'rows', h:'공통 공사 (전체)', rows:[
+    ['방문 · 문틀',['교체','필름','도장','유지'],'수량 · 색상'],
+    ['바닥 철거',['전체 철거','부분 철거','덧방','유지'],'기존 바닥재'],
+    ['바닥 평탄 작업',['필요','불필요'],'면적'],
+    ['폐기물 · 보양',['포함','별도'],''],
+  ]},
+  {t:'rows', h:'전기 및 조명', rows:[
+    ['공용구간',['매입등','간접등','센서등','유지'],'색온도',true],
+    ['거실',['매입등','라인조명','레일','펜던트'],'개수',true],
+    ['안방',['매입등','간접등','무드등','유지'],''],
+    ['작은방',['매입등','방등','유지'],''],
+    ['일괄소등',['설치','미설치'],'위치'],
+    ['실링팬',['설치','미설치'],'위치'],
+    ['인터폰 · 도어락',['교체','유지'],'제품'],
+    ['인덕션 단독배선',['필요','불필요','기설치'],''],
+    ['차단기 교체',['필요','불필요'],''],
+    ['전자식 스위치',['재사용','신규 교체'],'스위치 규격'],
+    ['콘센트 추가 위치',['주방','TV 뒤','침대 옆','책상'],'위치',true],
+    ['조명 색온도',['주백색 4000K','주광색 6500K','전구색 3000K'],''],
+    ['기타','',''],
+  ]},
+  {t:'rows', h:'설비 · 냉난방', rows:[
+    ['에어컨',['벽걸이','스탠드','시스템','기존 유지'],'위치/대수',true],
+    ['배관 · 배선 이동',['필요','불필요'],''],
+    ['보일러 · 분배기',['교체','유지'],'위치'],
+    ['환기(후드·급배기)',['교체','유지'],''],
+    ['방충망 · 샤시 청소',['포함','제외'],''],
+  ]},
+ ]},
+
+ /* 4. 거실 / 안방 */
+ {title:'04  현관 · 거실 · 안방', blocks:[
+  {t:'rows', h:'현관', rows:[
+    ['현관문',['필름','도장','교체','유지'],'색상/품번'],
+    ['신발장',['철거 후 신설','유지+필름','부분 수정'],'높이/규격'],
+    ['중문',['3연동','원슬라이딩','스윙','안 함'],'프레임 색상'],
+    ['바닥 타일',['교체','덧방','유지'],'규격'],
+    ['벽면 마감',['도배','페인트','타일','필름'],'',true],
+    ['센서등 · 간접',['센서등','간접조명','안 함'],'',true],
+    ['기타','',''],
+  ]},
+  {t:'rows', h:'거실', rows:[
+    ['아트월',['반매립','매립','마감만','안 함'],'소재 · 규격'],
+    ['TV 위치',['벽걸이','스탠드','가구장'],'크기(인치)'],
+    ['우물천장',['유지','철거','신설','간접'],''],
+    ['기존 확장 상태',['확장된 집','비확장'],'확장 부위'],
+    ['이번 신규 확장',['신규 확장','확장 안 함'],'발코니 연계'],
+    ['거실장 · 수납',['신설','유지','안 함'],''],
+    ['바닥재',['마루','타일','장판'],'색상'],
+    ['벽 · 천장 마감',['도배','페인트','필름'],'',true],
+    ['기타','',''],
+  ]},
+  {t:'rows', h:'안방', rows:[
+    ['화장대',['신설','유지','안 함'],'규격'],
+    ['붙박이장',['신설','유지','안 함'],'폭/문 형식'],
+    ['우물천장',['유지','철거','신설','간접'],''],
+    ['드레스룸',['필요','불필요','확장'],'동선'],
+    ['침대 · 헤드월',['헤드월','가구','유지'],'침대 사이즈'],
+    ['바닥재',['마루','타일','장판'],'색상'],
+    ['벽 · 천장 마감',['도배','페인트','필름'],'',true],
+    ['기타','',''],
+  ]},
+ ]},
+
+ /* 5. 작은방 */
+ {title:'05  작은방 · 아이방 · 서재', blocks:[
+  {t:'rows', h:'작은방 1', rows:room()},
+  {t:'rows', h:'작은방 2', rows:room()},
+  {t:'rows', h:'작은방 3 (해당 시)', rows:room()},
+ ]},
+
+ /* 6. 발코니 / 필름 */
+ {title:'06  발코니 · 필름 · 창호', blocks:[
+  {t:'rows', h:'발코니', rows:[
+    ['페인트',['시공','불필요'],'색상'],
+    ['바닥 타일',['시공','유지'],'규격'],
+    ['빨래건조대',['설치','불필요'],'전동/수동'],
+    ['선반',['설치','불필요'],''],
+    ['세탁실',['개구부 사이즈 확인'],'가로 × 세로'],
+    ['수도꼭지',['교체','유지'],''],
+    ['우수관',['정리','유지'],''],
+    ['배수 · 방수',['점검 필요','이상 없음'],'누수 이력'],
+    ['기타','',''],
+  ]},
+  {t:'rows', h:'필름', rows:[
+    ['문 · 문틀',['전체','일부','안 함'],'색상/품번'],
+    ['가구 필름',['신발장','싱크대','붙박이','전체'],'색상/품번',true],
+    ['창호 필름',['시공','안 함'],'색상/품번'],
+    ['몰딩 · 걸레받이',['필름','도장','교체','유지'],''],
+  ]},
+  {t:'rows', h:'창호 · 방충', rows:[
+    ['창호',['교체','유지'],'단창/이중창'],
+    ['커튼 · 블라인드',['커튼박스','블라인드','불필요'],'레일 위치',true],
+    ['방충망',['교체','유지'],''],
+  ]},
+ ]},
+
+ /* 7. 주방 / 마감 / 특이사항 */
+ {title:'07  주방 · 마감 · 특이사항', blocks:[
+  {t:'rows', h:'주방', rows:[
+    ['형태',['ㅡ자','ㄱ자','ㄷ자','아일랜드'],'비고'],
+    ['사이즈',['싱크 길이'],'가로 × 세로'],
+    ['상부장',['신설','부분 교체','유지+필름','없음'],'범위(길이/구간)'],
+    ['하부장',['신설','부분 교체','유지+필름'],'범위(길이/구간)'],
+    ['상판',['엔지니어드스톤','인조대리석','스테인리스','세라믹'],''],
+    ['가전',['냉장고','식기세척기','인덕션','오븐','후드'],'빌트인 규격',true],
+    ['가전 급배수',['식기세척기','정수기','냉장고 제빙','기타'],'위치',true],
+    ['후드 배기',['덕트 유지','덕트 이동','후드 교체'],'배기 방향',true],
+    ['싱크 · 수전',['교체','유지'],''],
+    ['벽 타일',['교체','덧방','유지'],'규격'],
+    ['기타','',''],
+  ]},
+  {t:'blank', h:'벽면 마감', lines:2},
+  {t:'blank', h:'바닥 마감', lines:2},
+  {t:'blank', h:'특이사항 · 고객 요청', lines:3},
+ ]},
+
+ /* 8. 상담 정리 */
+ {title:'08  상담 정리 · 견적 반영', blocks:[
+  {t:'rows', h:'상담 결과 요약', rows:[
+    ['마감재 컨셉',['뮤드그레이','화이트우드','화이트','노라인','네추럴','미정'],'변경 · 혼합 사항', false],
+    ['견적 기준',['현장 실측 후','범위 확정 후'],'견적 발송 예정일', false],
+    ['추가 확인 필요',['치수','철거 범위','관리규정','예산 조정'],'확인 기한', true],
+  ]},
+  {t:'tri', h:'견적 반영 정리', sub:'상담 직후 바로 기록', cols:[['견적에 넣을 것','제품 · 설치 구분 체크',['제품','설치'],false],['견적에서 뺄 것','기존 유지 · 공사 제외 · 고객 구매',['유지','제외','구매'],true],['더 확인할 것','항목 · 담당 · 기한','triple',false]], lines:6},
+  {t:'blank', h:'견적 메모', lines:3},
+  {t:'blank', h:'다음 단계 · 일정', lines:2},
+  {t:'photolog', h:'사진 번호 · 위치 기록', sub:'휴대폰 사진 번호 기준', lines:3},
+  {t:'sign', h:'상담 내용 확인', names:['상담자','고객','상담일'], note:'본 서명은 오늘 상담한 요청 사항을 확인했다는 의미이며, 공사 범위와 금액은 별도 견적을 확인한 뒤 계약 시 확정합니다.'},
+  {t:'rows', h:'내부 메모', sub:'고객 비공개 · 전달용 인쇄 시 숨김', internal:true, rows:[
+    ['고객 성향',['디테일 중시','가성비 중시','디자인 중시','일정 중시'],'', true],
+    ['결정권자 · 변수',['배우자 의견','부모님 의견','예산 변동','일정 변동'],'', true],
+    ['기타 메모','',''],
+  ], noMemo:true},
+ ]},
+];
+
+function bath(){return [
+  ['타일 사이즈',['300×600','600×600','600×1200','유지'],'벽/바닥',true],
+  ['양변기',['교체','유지'],'제품 · 색상'],
+  ['세면대',['교체','유지','매립형'],'제품 · 규격'],
+  ['수전 · 샤워',['교체','유지'],'제품'],
+  ['배수구',['교체','유지'],'바닥/욕조'],
+  ['천장',['교체(돔·평)','유지','점검구'],'재질'],
+  ['젠다이',['신설','유지','안 함'],''],
+  ['환풍기',['교체','유지'],''],
+  ['수납장',['매립장','슬림장','안 함'],'위치'],
+  ['파티션 · 부스',['파티션','샤워부스','안 함'],'규격'],
+  ['욕조',['철거','유지','신설'],''],
+  ['방수',['전체','부분','점검'],''],
+  ['철거',['전체','부분'],''],
+  ['기타','',''],
+];}
+function room(){return [
+  ['용도',['아이방','서재','드레스룸','기타'],'', false],
+  ['벽 · 바닥',['공통 사양','별도','유지'],'별도 사양 내용', false],
+  ['화장대',['신설','유지','안 함'],'규격'],
+  ['붙박이장',['신설','유지','안 함'],'규격'],
+  ['우물천장',['유지','철거','신설','간접'],''],
+  ['드레스룸',['필요','불필요'],''],
+  ['책상 · 책장',['신설','유지','안 함'],''],
+  ['기타','',''],
+];}
+
+/* ───────────── 렌더 ───────────── */
+let uid=0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* multi=true: 복수 선택(■), 기본은 단일 선택(●) */
+function opts(list,multi){
+  if(!list || !list.length) return '';
+  const g=++uid;
+  return list.map(o=>`<label class="o ${multi?'m':'s'}"><input type="checkbox" data-g="${g}" data-single="${multi?0:1}"><span>${esc(o)}</span></label>`).join('');
+}
+function card(b){
+  const sub=b.sub?`<em>${esc(b.sub)}</em>`:'';
+  let inner='';
+  if(b.t==='rows'){
+    inner='<div class="rows">'+b.rows.map(r=>{
+      const [lab,o,m,multi]=r;
+      const isEtc = lab==='기타';
+      const hasOpt = o && o.length;
+      const memoCell = b.noMemo ? '' : `<div class="memo">${m?`<div class="ph">${esc(m)}</div>`:''}<input type="text"></div>`;
+      return `<div class="row ${b.noMemo?'wide':''}">
+        <div class="lab">${esc(lab)}</div>
+        <div class="opts">${hasOpt?opts(o,multi):`<input type="text" style="flex:1;border:0;border-bottom:.5px dotted #aaa;font:inherit;font-size:9.5px;background:transparent;outline:0;margin-right:6px">`}</div>
+        ${memoCell}
+      </div>`;
+    }).join('')+'</div>';
+  }else if(b.t==='info'){
+    inner=`<div class="cols2">`+b.fields.map(f=>{
+      if(Array.isArray(f[1])) return `<div class="f"><div class="lab">${esc(f[0])}</div><div class="opts" style="flex:1">${opts(f[1])}</div></div>`;
+      return `<div class="f"><div class="lab">${esc(f[0])}</div><input type="text"></div>`;
+    }).join('')+`</div>`;
+  }else if(b.t==='blank'){
+    inner='<div class="blank">'+'<input type="text">'.repeat(b.lines)+'</div>';
+  }else if(b.t==='photo'){
+    inner='<div class="photo">'+b.slots.map(s=>`<div>${esc(s)}</div>`).join('')+'</div>';
+  }else if(b.t==='photolog'){
+    inner='<div class="plog">'+Array.from({length:b.lines*2},()=>'<div><span>No.</span><input type="text" class="no"><span>위치</span><input type="text"></div>').join('')+'</div>';
+  }else if(b.t==='tri'){
+    inner='<div class="tri">'+b.cols.map(c=>{
+      let rows='';
+      for(let k=0;k<b.lines;k++) rows+=c[2]==='triple'?`<div class="tl t3"><input type="text" placeholder="항목" style="flex:2"><input type="text" placeholder="담당" style="flex:1"><input type="text" placeholder="기한" style="flex:1"></div>`:`<div class="tl">${c[2]?`<span class="chips">${opts(c[2],c[3]===false)}</span>`:''}<input type="text"></div>`;
+      return `<div><h4>${esc(c[0])}<small>${esc(c[1])}</small></h4>${rows}</div>`;
+    }).join('')+'</div>';
+  }else if(b.t==='sign'){
+    inner=(b.note?`<div class="signnote">${esc(b.note)}</div>`:'')+'<div class="sign">'+b.names.map(n=>`<div>${esc(n)}</div>`).join('')+'</div>';
+  }
+  return `<section class="card ${b.internal?'internal':''}"><h3>${esc(b.h)}${sub}</h3>${inner}</section>`;
+}
+const root=document.getElementById('root');
+const total=PAGES.length;
+root.innerHTML=PAGES.map((p,i)=>`
+<div class="page">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">MAdE<small>designstudio</small></div>
+      <div class="tag">SPACE PLANNING DESIGN<br>INTERIOR STUDIO</div>
+    </div>
+    <div class="doc-title">인테리어 상담 체크리스트<span>${esc(p.title)}${i>0&&i<total-1?' · 해당 공간만 작성':''}</span></div>
+  </header>
+  <div class="body">
+    ${i===0?'<div class="legend">1쪽 + 8쪽으로 1차 상담 완료 · 2~7쪽은 해당 공간만 펼쳐 사용 · 우측 칸에 치수/품번/메모 기록</div>':''}
+    ${p.blocks.map(card).join('')}
+  </div>
+  <footer class="bot"><span>Copyright 2026. MAdE design studio. all rights reserved.</span><span>${i+1} / ${total}</span></footer>
+</div>`).join('');
+
+/* ───────────── 단일 선택 · 저장 ───────────── */
+const KEY='made-checklist-v5';
+const fields=()=>[...document.querySelectorAll('#root input')];
+function save(){
+  try{
+    const data=fields().map(el=>el.type==='checkbox'?(el.checked?1:0):el.value);
+    localStorage.setItem(KEY,JSON.stringify({data,hide:document.getElementById('hideInternal').checked}));
+    document.getElementById('saved').textContent='· 저장됨 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+  }catch(e){document.getElementById('saved').textContent='· (자동 저장 불가: 브라우저 설정 확인)';}
+}
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY); if(!raw) return;
+    const {data,hide}=JSON.parse(raw), f=fields();
+    if(Array.isArray(data)&&data.length===f.length) f.forEach((el,i)=>{ if(el.type==='checkbox') el.checked=!!data[i]; else el.value=data[i]; });
+    document.getElementById('hideInternal').checked=!!hide;
+    document.body.classList.toggle('hide-internal',!!hide);
+  }catch(e){}
+}
+function resetAll(){
+  if(!confirm('입력한 내용을 모두 지울까요? 되돌릴 수 없습니다.')) return;
+  fields().forEach(el=>{ if(el.type==='checkbox') el.checked=false; else el.value=''; });
+  try{localStorage.removeItem(KEY);}catch(e){}
+  document.getElementById('saved').textContent='';
+}
+document.getElementById('root').addEventListener('change',e=>{
+  const el=e.target;
+  if(el.type==='checkbox' && el.dataset.single==='1' && el.checked){
+    document.querySelectorAll(`input[data-g="${el.dataset.g}"]`).forEach(o=>{ if(o!==el) o.checked=false; });
+  }
+  save();
+});
+document.getElementById('root').addEventListener('input',save);
+document.getElementById('hideInternal').addEventListener('change',e=>{
+  document.body.classList.toggle('hide-internal',e.target.checked); save();
+});
+load();
+if(location.hash==='#customer'){document.getElementById('hideInternal').checked=true;document.body.classList.add('hide-internal');}
+</script>
+</body>
+</html>
