@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인테리어 공종별 확인 체크리스트 · MAdE design studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f1ee;color:#1c1c1c;font:16px/1.55 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+header{border-bottom:2px solid #1c1c1c;padding-bottom:12px;margin-bottom:14px}
+.brand{font-size:12px;letter-spacing:.08em;color:#666}
+h1{font-size:24px;line-height:1.35;margin:6px 0 4px}
+.lead{margin:0;font-size:14px;color:#555}
+.info{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:12px}
+label.field{display:block;font-size:12px;color:#555;min-width:0}
+input[type=text],input[type=date],textarea{width:100%;border:1px solid #bbb;border-radius:6px;padding:9px 10px;font:inherit;background:#fff;color:inherit}
+textarea{resize:vertical}
+.progress{position:sticky;top:0;background:#f2f1ee;padding:8px 0;font-size:14px;font-weight:700}
+details{background:#fff;border:1px solid #ddd;border-radius:10px;margin-bottom:10px}
+summary{padding:13px 14px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.count{color:#8a6d3b;font-size:14px;white-space:nowrap}
+.body{padding:0 14px 12px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;font-size:15px}
+.check input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#1c1c1c}
+.pro{display:inline-block;font-size:11px;border:1px solid #8a6d3b;color:#8a6d3b;border-radius:4px;padding:0 5px;margin-right:6px;white-space:nowrap}
+.memo{display:block;font-size:12px;color:#555;margin-top:6px}
+.note{font-size:12px;color:#666}
+.rec{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:8px 0;border-top:1px solid #ddd}
+@media (min-width:600px),print{.rec{grid-template-columns:2fr 1fr 1fr 3fr 2fr}}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.buttons{display:flex;justify-content:space-between;gap:24px;margin-top:18px}
+button{font:inherit;min-height:46px;padding:0 18px;border-radius:8px;border:1px solid #1c1c1c;background:#1c1c1c;color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:#1c1c1c}
+@page{size:A4;margin:11mm 12mm}
+@media print{
+ body{background:#fff;font-size:9.5pt;line-height:1.35;color:#000}
+ main{max-width:none;padding:0}
+ header{margin-bottom:6px;padding-bottom:5px}
+ h1{font-size:15pt;margin:2px 0}
+ .lead,.brand{font-size:8.5pt}
+ input[type=text],input[type=date],textarea{border:0;border-bottom:1px solid #777;border-radius:0;padding:1px 0}
+ input[type=date]:not(.filled)::-webkit-datetime-edit{visibility:hidden}
+ input[type=date]::-webkit-calendar-picker-indicator{display:none}
+ .progress,.buttons,.count{display:none}
+ details{border:0;border-bottom:1px solid #999;border-radius:0;margin:0;padding:4px 0;break-inside:avoid}
+ summary{padding:2px 0;font-size:10.5pt;list-style:none}
+ summary::-webkit-details-marker{display:none}
+ .body{padding:0}
+ .check{font-size:9.5pt;padding:1.5px 0;gap:7px}
+ .check input{appearance:none;width:11px;height:11px;border:1px solid #000;margin-top:1px}
+ .check input:checked{background:#000;box-shadow:inset 0 0 0 2px #fff}
+ .pro{font-size:7.5pt;color:#000;border-color:#555}
+ .memo{font-size:8pt;margin-top:1px}
+ .memo textarea{min-height:18px;height:18px;resize:none}
+ .note{font-size:8pt}
+}
+
+.hl{font-style:normal;font-weight:700;color:#b8480a}
+.star{display:inline-block;font-size:11px;background:#b8480a;color:#fff;border-radius:4px;padding:0 5px;margin-right:6px;white-space:nowrap}
+@media print{.progress{display:none}.hl,.star{-webkit-print-color-adjust:exact;print-color-adjust:exact}.star{font-size:7.5pt}}
+</style>
+</head>
+<body data-key="made-check-general-v2">
+<main>
+<header><div class="brand">MAdE design studio · 고객용</div><h1>인테리어 공종별 확인 체크리스트</h1><p class="lead">부분공사와 전체공사 모두에 쓸 수 있습니다. 집의 연식보다 이번에 손대는 공종을 기준으로 체크하세요. 작업 중에는 임의로 들어가지 말고 현장소장에게 방문 시간을 확인하세요.</p></header>
+<div class="info"><label class="field">현장명 (아파트 · 동/호)<input type="text" id="site"></label><label class="field">작성 날짜<input type="date" id="date"></label></div>
+<div class="progress" aria-live="polite">확인 <span id="done">0</span> / <span id="total">0</span></div>
+<details open><summary><span>1. 사전조사 · 계약</span><span class="count"></span></summary><div class="body"><label class="check"><input type="checkbox" id="pre-1"><span>업체의 사업자등록과 견적서 상호가 서로 맞는지 확인</span></label><label class="check key"><input type="checkbox" id="pre-2"><span><b class="star">중요</b>견적서에 <em class="hl">자재 브랜드·모델·색상·규격</em>이 적혀 있는지 확인</span></label><label class="check key"><input type="checkbox" id="pre-3"><span><b class="star">중요</b>폐기물, 운반, 부가세 포함 여부와 <em class="hl">추가 비용 조건</em> 확인</span></label><label class="check"><input type="checkbox" id="pre-4"><span>계약금·중도금·잔금의 시기, 하자보수와 보증보험 내용 확인</span></label><label class="check"><input type="checkbox" id="pre-5"><span>관리사무소의 공사 신고, 승강기 사용, 이웃 동의 기준 확인</span></label><label class="check key"><input type="checkbox" id="pre-6"><span><b class="star">중요</b>변경 사항은 <em class="hl">문자나 서면</em>으로 남기기</span></label><label class="check"><input type="checkbox" id="pre-7"><span>같은 항목·같은 자재 조건으로 견적을 비교하기</span></label><label class="check"><input type="checkbox" id="pre-8"><span>업체가 시공한 현장(가능하면 진행 중인 곳) 확인</span></label><label class="check"><input type="checkbox" id="pre-9"><span>공정표와 현장 책임자 연락처를 받고, 공사가 늦어질 때의 약속 정하기</span></label><label class="check"><input type="checkbox" id="pre-10"><span>그대로 살릴 것(문·가구·몰딩 등)과 새로 바꿀 것 나눠 정하기</span></label><label class="check"><input type="checkbox" id="pre-11"><span>시공할 곳과 제외할 곳, 자재 품번을 계약서나 도면에서 확인</span></label><label class="memo">메모<textarea id="pre-memo" rows="2"></textarea></label></div></details><details open><summary><span>2. 철거</span><span class="count"></span></summary><div class="body"><label class="check key"><input type="checkbox" id="demo-1"><span><b class="star">중요</b><em class="hl">철거할 것과 남길 것</em>을 사진에 표시해 전달</span></label><label class="check"><input type="checkbox" id="demo-2"><span>승강기·복도 보양과 기존 흠집을 사진으로 남기기</span></label><label class="check"><input type="checkbox" id="demo-3"><span>소음이 큰 날을 이웃에게 미리 알리기</span></label><label class="check"><input type="checkbox" id="demo-4"><span>빼기로 한 것만 철거됐고, 남긴 창호·문·가구·바닥이 보호되어 새 손상이 없는지 확인</span></label><label class="check"><input type="checkbox" id="demo-5"><span>철거 후 계획이 달라지면 어디가 왜 달라졌는지 사진과 함께 받기</span></label><label class="memo">메모<textarea id="demo-memo" rows="2"></textarea></label></div></details><details open><summary><span>3. 설비 · 배관</span><span class="count"></span></summary><div class="body"><label class="check key"><input type="checkbox" id="pipe-1"><span><b class="star">중요</b>세면대·변기·수전의 <em class="hl">위치와 높이</em>를 공사 전에 정하기</span></label><label class="check"><input type="checkbox" id="pipe-2"><span>식기세척기·정수기·냉장고·세탁기의 급수·배수 위치 정하기</span></label><label class="check"><input type="checkbox" id="pipe-3"><span>에어컨 위치, 배관 방식, 물 빠짐 경로를 정하기</span></label><label class="check"><input type="checkbox" id="pipe-4"><span>주방 위치를 옮기면 배수와 후드 배기에 문제가 없는지 확인 요청</span></label><label class="check"><input type="checkbox" id="pipe-5"><span>싱크대·세면대·세탁기와 급수·배수 위치가 맞고, 설치 뒤에도 밸브를 점검할 수 있는지 확인</span></label><label class="memo">메모<textarea id="pipe-memo" rows="2"></textarea></label></div></details><details open><summary><span>4. 방수</span><span class="count"></span></summary><div class="body"><label class="check"><input type="checkbox" id="water-1"><span><b class="pro">담당자 요청</b>방수 범위(모서리·배관 주변·배수구 포함)와 횟수 확인</span></label><label class="check"><input type="checkbox" id="water-2"><span><b class="pro">담당자 요청</b>방수 후 말리는 기간과 물 채우기 시험 일정 확인</span></label><label class="check"><input type="checkbox" id="water-3"><span>방수 보증 기간 확인</span></label><label class="check key"><input type="checkbox" id="water-4"><span><b class="star">중요</b>타일을 붙이기 전에 <em class="hl">방수한 범위, 사진, 시험 결과</em> 받기</span></label><label class="memo">메모<textarea id="water-memo" rows="2"></textarea></label></div></details><details open><summary><span>5. 전기 · 조명</span><span class="count"></span></summary><div class="body"><label class="check key"><input type="checkbox" id="elec-1"><span><b class="star">중요</b><em class="hl">가구 배치를 먼저 정한 뒤 콘센트 위치</em>와 사용할 기기 알려주기</span></label><label class="check"><input type="checkbox" id="elec-2"><span>스위치 위치와 각 버튼이 켜는 조명 정하기</span></label><label class="check"><input type="checkbox" id="elec-3"><span>간접조명·커튼박스·실링팬 위치를 목공 전에 정하기</span></label><label class="check"><input type="checkbox" id="elec-4"><span>조명을 모두 켜서 색온도와 눈부심 확인</span></label><label class="check"><input type="checkbox" id="elec-5"><span>콘센트·스위치·환풍기가 작동하는지 하나씩 확인</span></label><label class="check"><input type="checkbox" id="elec-6"><span>콘센트·스위치 자리를 현장 벽에 테이프로 표시해 확인</span></label><label class="check"><input type="checkbox" id="elec-7"><span>콘센트와 인터넷 단자가 침대·소파·책상·가전 뒤에 가려지지 않는지 확인</span></label><label class="check"><input type="checkbox" id="elec-8"><span>현관·침대 옆 스위치로 켜고 끌 조명을 정하고, 거실등과 간접등이 따로 켜지는지 확인</span></label><label class="memo">메모<textarea id="elec-memo" rows="2"></textarea></label></div></details><details open><summary><span>6. 창호</span><span class="count"></span></summary><div class="body"><label class="check key"><input type="checkbox" id="window-1"><span><b class="star">중요</b>계약서에 <em class="hl">창호 제조사·제품명·유리 사양·보증서</em> 확인</span></label><label class="check"><input type="checkbox" id="window-2"><span>여는 방향, 방충망, 잠금장치, 불투명 유리 위치 정하기</span></label><label class="check"><input type="checkbox" id="window-3"><span><b class="pro">담당자 요청</b>수평, 창틀 주변 빈틈 메움, 실리콘 마감 확인 요청</span></label><label class="check"><input type="checkbox" id="window-4"><span>모든 창을 여닫고 잠가 보기, 물 빠짐 구멍 확인</span></label><label class="check"><input type="checkbox" id="window-5"><span>창과 문의 여는 방향이 커튼·가구·가전 손잡이와 겹치지 않는지 확인</span></label><label class="check"><input type="checkbox" id="window-6"><span>창호를 교체하면 주변 마감 전에 시공 사진 받기</span></label><label class="memo">메모<textarea id="window-memo" rows="2"></textarea></label></div></details><details open><summary><span>7. 단열 · 목공</span><span class="count"></span></summary><div class="body"><label class="check key"><input type="checkbox" id="wood-1"><span><b class="star">중요</b><em class="hl">벽을 덮기 전에 단열재</em>가 빈틈없이 들어갔는지 확인하거나 사진 받기</span></label><label class="check"><input type="checkbox" id="wood-2"><span>벽걸이 TV·상부장·실링팬 자리의 보강 위치 확정</span></label><label class="check"><input type="checkbox" id="wood-3"><span>문이 걸리지 않고 잘 닫히는지 확인</span></label><label class="check"><input type="checkbox" id="wood-4"><span>걸레받이와 몰딩의 틈, 튀어나온 못 확인</span></label><label class="check"><input type="checkbox" id="wood-5"><span>TV 반매립부에 실제 TV가 들어가고, 선 연결과 기기를 꺼낼 자리가 있는지 확인</span></label><label class="check"><input type="checkbox" id="wood-6"><span><b class="pro">담당자 요청</b>에어컨을 설치하면 점검구 위치와 배수 시험 결과 확인</span></label><label class="memo">메모<textarea id="wood-memo" rows="2"></textarea></label></div></details><details open><summary><span>8. 타일 · 욕실</span><span class="count"></span></summary><div class="body"><label class="check key"><input type="checkbox" id="tile-1"><span><b class="star">중요</b><em class="hl">타일 시작 위치, 무늬 방향, 줄눈 색</em>을 시공 전에 정하기</span></label><label class="check"><input type="checkbox" id="tile-2"><span>수건걸이·거울장·휴지걸이 높이를 구멍 뚫기 전에 정하기</span></label><label class="check"><input type="checkbox" id="tile-3"><span>깨짐·들뜸·단차와 실리콘 마감 확인</span></label><label class="check"><input type="checkbox" id="tile-4"><span>물을 흘려 배수구 쪽으로 잘 빠지는지 확인</span></label><label class="check"><input type="checkbox" id="tile-5"><span>남은 타일과 줄눈재 보관</span></label><label class="check"><input type="checkbox" id="tile-6"><span>자른 타일이 들어갈 자리를 첫 시공 전에 확인</span></label><label class="check"><input type="checkbox" id="tile-7"><span>세면대·샤워·변기를 작동해 보고, 문·수납장에 걸리는 곳 확인</span></label><label class="memo">메모<textarea id="tile-memo" rows="2"></textarea></label></div></details><details open><summary><span>9. 도장 · 필름</span><span class="count"></span></summary><div class="body"><label class="check"><input type="checkbox" id="paint-1"><span>색상과 제품 번호, 시공 범위(문 앞뒤·문틀 포함) 확정</span></label><label class="check"><input type="checkbox" id="paint-2"><span>필름 모서리의 들뜸·기포·긁힘 확인</span></label><label class="check"><input type="checkbox" id="paint-3"><span>페인트 얼룩과 창틀·유리에 튄 자국 확인</span></label><label class="check"><input type="checkbox" id="paint-4"><span>말리는 시간과 보양을 떼는 시점 확인</span></label><label class="memo">메모<textarea id="paint-memo" rows="2"></textarea></label></div></details><details open><summary><span>10. 도배</span><span class="count"></span></summary><div class="body"><label class="check"><input type="checkbox" id="paper-1"><span>방별 벽지 제품 번호를 정하고 샘플은 실제 조명에서 보기</span></label><label class="check"><input type="checkbox" id="paper-2"><span>초배·퍼티 작업이 견적에 포함됐는지 확인</span></label><label class="check key"><input type="checkbox" id="paper-3"><span><b class="star">중요</b><em class="hl">휴대폰 플래시를 옆에서</em> 비춰 요철·들뜸 확인</span></label><label class="check"><input type="checkbox" id="paper-4"><span>모서리, 문틀 주변, 천장 이음 확인</span></label><label class="check"><input type="checkbox" id="paper-5"><span>말리는 동안의 환기·난방 방법 안내받기</span></label><label class="check"><input type="checkbox" id="paper-6"><span>벽지·필름·도장 샘플을 맞닿는 곳에 대고 현장 조명에서 비교</span></label><label class="memo">메모<textarea id="paper-memo" rows="2"></textarea></label></div></details><details open><summary><span>11. 바닥</span><span class="count"></span></summary><div class="body"><label class="check"><input type="checkbox" id="floor-1"><span>바닥재 제품·색·깔리는 방향 확정</span></label><label class="check"><input type="checkbox" id="floor-2"><span>문과 가전의 높이가 바닥재와 걸리지 않는지 확인</span></label><label class="check"><input type="checkbox" id="floor-3"><span>걸어 보며 삐걱거림·들뜸·벌어짐 확인</span></label><label class="check"><input type="checkbox" id="floor-4"><span>찍힘·긁힘을 확인하고 이후 작업 중 보호 요청</span></label><label class="check"><input type="checkbox" id="floor-5"><span>방·거실 접합부와 문턱 마감이 합의한 내용과 같은지 확인</span></label><label class="check"><input type="checkbox" id="floor-6"><span>문 아래가 바닥에 쓸리지 않는지 확인</span></label><label class="memo">메모<textarea id="floor-memo" rows="2"></textarea></label></div></details><details open><summary><span>12. 주방 · 가구</span><span class="count"></span></summary><div class="body"><label class="check key"><input type="checkbox" id="kitchen-1"><span><b class="star">중요</b><em class="hl">냉장고·식기세척기·오븐</em>은 모델명으로 설치 치수 확인</span></label><label class="check"><input type="checkbox" id="kitchen-2"><span>싱크대 형태·상판·싱크볼·수전·후드를 실측 전에 정하기</span></label><label class="check"><input type="checkbox" id="kitchen-3"><span>문짝과 서랍의 간격, 여닫힘, 수평 확인</span></label><label class="check"><input type="checkbox" id="kitchen-4"><span>싱크대 아래 누수, 밸브·콘센트에 손이 닿는지 확인</span></label><label class="check"><input type="checkbox" id="kitchen-5"><span>후드를 켜서 배기가 되는지 확인</span></label><label class="check"><input type="checkbox" id="kitchen-6"><span>문과 서랍을 끝까지 열 때 중문·아일랜드·옆 손잡이에 걸리지 않는지 확인</span></label><label class="memo">메모<textarea id="kitchen-memo" rows="2"></textarea></label></div></details><details open><summary><span>13. 마감 · 입주청소 · AS</span><span class="count"></span></summary><div class="body"><label class="check"><input type="checkbox" id="end-1"><span>입주청소 전에 흠집·실리콘 들뜸·배수구 속 이물질 확인</span></label><label class="check"><input type="checkbox" id="end-2"><span>입주청소의 범위, 최종 금액, 추가금 조건 확인</span></label><label class="check"><input type="checkbox" id="end-3"><span>문·서랍·조명·콘센트·수전·배수·환풍기·후드·냉난방을 직접 작동해 보기</span></label><label class="check key"><input type="checkbox" id="end-4"><span><b class="star">중요</b>하자는 <em class="hl">위치 번호와 사진으로 목록</em>을 만들어 전달</span></label><label class="check key"><input type="checkbox" id="end-5"><span><b class="star">중요</b>AS 처리 일정과 <em class="hl">잔금 지급 조건</em> 확인</span></label><label class="check"><input type="checkbox" id="end-6"><span>계약 범위와 실제 시공을 대조해 미시공 확인</span></label><label class="check"><input type="checkbox" id="end-7"><span>보완 예정일과 AS 담당자·연락처 받기</span></label><label class="memo">메모<textarea id="end-memo" rows="2"></textarea></label></div></details><details open><summary><span>14. 일정 · 이사</span><span class="count"></span></summary><div class="body"><label class="check"><input type="checkbox" id="move-1"><span>잔금·열쇠 받는 날과 공사 시작일 맞추기</span></label><label class="check"><input type="checkbox" id="move-2"><span>공사 종료일과 이사일 사이에 환기·점검할 여유 두기</span></label><label class="check"><input type="checkbox" id="move-3"><span>가전·가구는 일찍 주문하고, 배송은 입주청소 뒤로 잡기</span></label><label class="check"><input type="checkbox" id="move-4"><span>날짜가 어긋나면 보관이사와 임시 거처 알아보기</span></label><label class="memo">메모<textarea id="move-memo" rows="2"></textarea></label></div></details><details open><summary><span>기록표</span></summary><div class="body"><div class="rec"><label class="field">위치<input type="text" id="rec1-0"></label><label class="field">확인일<input type="text" id="rec1-1"></label><label class="field">사진 번호<input type="text" id="rec1-2"></label><label class="field">조치 내용<input type="text" id="rec1-3"></label><label class="field">담당자·예정일<input type="text" id="rec1-4"></label></div><div class="rec"><label class="field">위치<input type="text" id="rec2-0"></label><label class="field">확인일<input type="text" id="rec2-1"></label><label class="field">사진 번호<input type="text" id="rec2-2"></label><label class="field">조치 내용<input type="text" id="rec2-3"></label><label class="field">담당자·예정일<input type="text" id="rec2-4"></label></div><div class="rec"><label class="field">위치<input type="text" id="rec3-0"></label><label class="field">확인일<input type="text" id="rec3-1"></label><label class="field">사진 번호<input type="text" id="rec3-2"></label><label class="field">조치 내용<input type="text" id="rec3-3"></label><label class="field">담당자·예정일<input type="text" id="rec3-4"></label></div><div class="rec"><label class="field">위치<input type="text" id="rec4-0"></label><label class="field">확인일<input type="text" id="rec4-1"></label><label class="field">사진 번호<input type="text" id="rec4-2"></label><label class="field">조치 내용<input type="text" id="rec4-3"></label><label class="field">담당자·예정일<input type="text" id="rec4-4"></label></div><div class="rec"><label class="field">위치<input type="text" id="rec5-0"></label><label class="field">확인일<input type="text" id="rec5-1"></label><label class="field">사진 번호<input type="text" id="rec5-2"></label><label class="field">조치 내용<input type="text" id="rec5-3"></label><label class="field">담당자·예정일<input type="text" id="rec5-4"></label></div></div></details>
+<div class="sign"><label class="field">고객 확인<input type="text" id="customer"></label><label class="field">현장 담당<input type="text" id="manager"></label></div>
+<p class="note">"담당자 요청" 항목은 직접 판단하지 말고 담당자에게 확인을 요청하세요. 법령·허가·안전 기준은 현장과 시점에 따라 다릅니다.<br>입력한 내용은 서버로 전송되지 않고 지금 사용하는 기기의 브라우저에만 저장됩니다. 공용 기기라면 사용 후 "초기화"를 눌러 주세요.</p>
+<div class="buttons"><button type="button" class="ghost" id="reset">초기화</button><button type="button" id="print">인쇄 / PDF 저장</button></div>
+</main>
+<script>
+(function(){
+ var KEY=document.body.dataset.key;
+ var q=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+ var fields=q('input[id],textarea[id]'),boxes=fields.filter(function(f){return f.type==='checkbox'});
+ var saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+ function n(list){return list.filter(function(b){return b.checked}).length}
+ function refresh(){
+  document.getElementById('done').textContent=n(boxes);
+  q('details').forEach(function(d){var b=q('input[type=checkbox]',d);if(!b.length)return;d.querySelector('.count').textContent=n(b)+' / '+b.length});
+  var dt=document.getElementById('date');dt.classList.toggle('filled',!!dt.value);
+ }
+ function save(){
+  fields.forEach(function(f){saved[f.id]=f.type==='checkbox'?f.checked:f.value});
+  try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+  refresh();
+ }
+ fields.forEach(function(f){
+  if(f.id in saved){if(f.type==='checkbox')f.checked=saved[f.id];else f.value=saved[f.id]}
+  f.addEventListener('input',save);f.addEventListener('change',save);
+ });
+ document.getElementById('total').textContent=boxes.length;
+ var closed=[];
+ window.addEventListener('beforeprint',function(){closed=q('details:not([open])');closed.forEach(function(d){d.open=true})});
+ window.addEventListener('afterprint',function(){closed.forEach(function(d){d.open=false})});
+ document.getElementById('print').addEventListener('click',function(){window.print()});
+ document.getElementById('reset').addEventListener('click',function(){
+  if(!confirm('입력한 내용을 모두 지울까요?'))return;
+  fields.forEach(function(f){if(f.type==='checkbox')f.checked=false;else f.value=''});
+  saved={};try{localStorage.removeItem(KEY)}catch(e){}
+  refresh();
+ });
+ refresh();
+})();
+</script>
+</body>
+</html>
